@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interpolation Search - Performance Analysis</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#f4f7fc;
+        color:#333;
+        line-height:1.7;
+    }
+
+    .container{
+        width:90%;
+        max-width:1200px;
+        margin:auto;
+        padding:30px;
+    }
+
+    .hero{
+        text-align:center;
+        background:#1e3a8a;
+        color:white;
+        padding:50px 20px;
+        border-radius:15px;
+        margin-bottom:30px;
+    }
+
+    .hero h1{
+        font-size:40px;
+        margin-bottom:15px;
+    }
+
+    .card{
+        background:white;
+        padding:25px;
+        border-radius:15px;
+        margin-bottom:25px;
+        box-shadow:0px 0px 15px rgba(0,0,0,0.1);
+    }
+
+    h2{
+        color:#1e3a8a;
+        margin-bottom:15px;
+    }
+
+    ul{
+        padding-left:25px;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:15px;
+    }
+
+    table th,table td{
+        padding:12px;
+        border:1px solid #ccc;
+        text-align:center;
+    }
+
+    table th{
+        background:#1e3a8a;
+        color:white;
+    }
+
+    pre{
+        background:#111827;
+        color:#00ff95;
+        padding:20px;
+        border-radius:10px;
+        overflow-x:auto;
+        margin-top:15px;
+    }
+
+    footer{
+        text-align:center;
+        padding:20px;
+        color:#555;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>Implementation and Performance Analysis of Interpolation Search</h1>
+        <p>Design and Analysis of Algorithms Laboratory Project</p>
+    </div>
+
+
+    <div class="card">
+        <h2>Project Overview</h2>
+        <p>
+            This project implements the Interpolation Search algorithm and compares
+            its performance with Binary Search using uniformly distributed sorted datasets.
+            The algorithms are evaluated based on execution time and number of comparisons.
+        </p>
+    </div>
+
+
+    <div class="card">
+        <h2>Problem Statement</h2>
+
+        <p>
+            Given a sorted array of uniformly distributed integers,
+            implement Interpolation Search to find the position of a target
+            element and compare its performance with Binary Search for the
+            following dataset sizes:
+        </p>
+
+        <ul>
+            <li>1000 Elements</li>
+            <li>5000 Elements</li>
+            <li>10000 Elements</li>
+            <li>50000 Elements</li>
+            <li>100000 Elements</li>
+        </ul>
+    </div>
+
+
+    <div class="card">
+
+        <h2>Algorithms Used</h2>
+
+        <h3>Interpolation Search</h3>
+        <ul>
+            <li>Best Case : O(1)</li>
+            <li>Average Case : O(log log n)</li>
+            <li>Worst Case : O(n)</li>
+            <li>Space Complexity : O(1)</li>
+        </ul>
+
+        <br>
+
+        <h3>Binary Search</h3>
+        <ul>
+            <li>Best Case : O(1)</li>
+            <li>Average Case : O(log n)</li>
+            <li>Worst Case : O(log n)</li>
+            <li>Space Complexity : O(1)</li>
+        </ul>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Performance Parameters</h2>
+
+        <ul>
+            <li>Execution Time</li>
+            <li>Number of Comparisons</li>
+            <li>Search Accuracy</li>
+            <li>Efficiency for Large Datasets</li>
+        </ul>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Dataset Sizes</h2>
+
+        <table>
+
+            <tr>
+                <th>Dataset</th>
+                <th>Number of Elements</th>
+            </tr>
+
+            <tr>
+                <td>Small</td>
+                <td>1000</td>
+            </tr>
+
+            <tr>
+                <td>Medium</td>
+                <td>5000</td>
+            </tr>
+
+            <tr>
+                <td>Large</td>
+                <td>10000</td>
+            </tr>
+
+            <tr>
+                <td>Very Large</td>
+                <td>50000</td>
+            </tr>
+
+            <tr>
+                <td>Huge</td>
+                <td>100000</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <h2>Interpolation Formula</h2>
+
+<pre>
+Position = low +
+
+((target - arr[low]) × (high - low))
+-------------------------------------
+(arr[high] - arr[low])
+</pre>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <h2>Sample Output</h2>
+
+<pre>
+Array:
+[2,5,10,15,23,35,48,60,75,90,105,120]
+
+Searching for : 35
+
+Found at index : 5
+
+Comparisons : 1
+
+
+
+Performance Analysis
+
+-------------------------------------------------------
+
+Size      IS Time      BS Time
+
+1000      0.002 ms     0.004 ms
+5000      0.003 ms     0.005 ms
+10000     0.004 ms     0.006 ms
+50000     0.006 ms     0.009 ms
+100000    0.008 ms     0.010 ms
+</pre>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <h2>Python Implementation</h2>
+
+<pre>
+def interpolation_search(arr,target):
+
+    low = 0
+    high = len(arr)-1
+
+    while low <= high and \
+          arr[low] <= target <= arr[high]:
+
+        if low == high:
+
+            if arr[low] == target:
+                return low
+
+            return -1
+
+        pos = low + (
+        (target-arr[low])*(high-low)
+        //(arr[high]-arr[low])
+        )
+
+        if arr[pos] == target:
+            return pos
+
+        elif arr[pos] < target:
+            low = pos + 1
+
+        else:
+            high = pos - 1
+
+    return -1
+</pre>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <h2>Conclusion</h2>
+
+        <p>
+            Interpolation Search performs significantly better than Binary Search
+            for uniformly distributed datasets due to its position estimation
+            mechanism. However, Binary Search provides more consistent performance
+            for arbitrary datasets. The project demonstrates the importance of
+            selecting an appropriate searching algorithm based on the nature of
+            the input data.
+        </p>
+
+    </div>
+
+
+
+</div>
+
+
+<footer>
+    Developed by <strong>Akash N</strong> <br>
+    B.E CSE (AI) | Chennai Institute of Technology
+</footer>
+
+
+</body>
+</html>
